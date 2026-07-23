@@ -15,21 +15,24 @@ html, body {
 }
 
 body {
-  background: radial-gradient(circle at top, rgba(15, 47, 118, 0.35), transparent 28%),
-              radial-gradient(circle at 20% 20%, rgba(60, 140, 255, 0.18), transparent 20%),
-              linear-gradient(180deg, #02030b 0%, #020916 100%);
+  background: radial-gradient(circle at 18% 15%, rgba(61, 122, 255, 0.18), transparent 14%),
+              radial-gradient(circle at 80% 20%, rgba(201, 91, 255, 0.14), transparent 15%),
+              radial-gradient(circle at 50% 75%, rgba(94, 213, 255, 0.10), transparent 20%),
+              linear-gradient(180deg, #02020a 0%, #020917 35%, #02030b 100%);
   overflow-x: hidden;
+  position: relative;
 }
 
 .space-bg {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at top center, rgba(53, 104, 255, 0.22), transparent 20%),
-              radial-gradient(circle at 25% 10%, rgba(120, 185, 255, 0.18), transparent 15%),
-              radial-gradient(circle at 75% 40%, rgba(38, 150, 255, 0.16), transparent 18%),
-              linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.35));
+  background: radial-gradient(circle at 20% 12%, rgba(118, 169, 255, 0.18), transparent 14%),
+              radial-gradient(circle at 82% 28%, rgba(255, 148, 255, 0.12), transparent 13%),
+              radial-gradient(circle at 60% 65%, rgba(79, 219, 255, 0.10), transparent 18%),
+              linear-gradient(180deg, rgba(2, 5, 16, 0.92), rgba(4, 10, 28, 0.92));
   pointer-events: none;
   z-index: -2;
+  overflow: hidden;
 }
 
 .space-bg::before,
@@ -37,16 +40,32 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
-  opacity: 0.25;
-  animation: drift 20s linear infinite;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.96) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  opacity: 0.22;
+  filter: blur(0.2px);
+}
+
+.space-bg::before {
+  background-size: 2rem 2rem;
+  opacity: 0.24;
+  animation: drift-up 36s linear infinite;
 }
 
 .space-bg::after {
-  background-size: 3.5rem 3.5rem;
-  opacity: 0.12;
-  animation-duration: 32s;
+  background-size: 3rem 3rem;
+  opacity: 0.14;
+  animation: drift-side 42s linear infinite;
+}
+
+@keyframes drift-up {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-90px, -140px); }
+}
+
+@keyframes drift-side {
+  from { transform: translate(0, 0); }
+  to { transform: translate(120px, 80px); }
 }
 
 @keyframes drift {
@@ -63,8 +82,8 @@ body {
   align-items: center;
   padding: 1.1rem 2rem;
   backdrop-filter: blur(20px);
-  background: rgba(2, 3, 11, 0.72);
-  border-bottom: 1px solid rgba(45, 101, 210, 0.18);
+  background: rgba(2, 3, 11, 0.76);
+  border-bottom: 1px solid rgba(97, 135, 255, 0.18);
 }
 
 .logo {
@@ -140,6 +159,12 @@ main {
   flex-wrap: wrap;
   gap: 1rem;
   margin-top: 1.8rem;
+  align-items: flex-start;
+}
+
+.hero-actions .button {
+  flex: 1 1 min(12rem, 100%);
+  min-width: 11rem;
 }
 
 .button {
