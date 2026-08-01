@@ -17,6 +17,7 @@
       <a href="#hero">Home</a>
       <a href="#shop">Shop</a>
       <a href="about.html">About Us</a>
+      <a href="cart.html" class="cart-link">🛒 Cart <span class="cart-count" id="cart-count">0</span></a>
     </nav>
   </header>
 
@@ -50,30 +51,30 @@
         <h2>Shop by passion</h2>
       </div>
       <div class="product-grid">
-        <article class="product-card">
+        <article class="product-card" data-product-id="office-chair" data-product-name="Office Chair" data-product-price="70" data-product-category="Furniture">
           <span class="category">Furniture</span>
           <h3>Office Chair</h3>
           <p>Details: a peach colour office chair with hand support & also contains 3 built in features.</p>
           <p class="price">From AED 70</p>
           <a class="button button-secondary" href="https://discord.gg/9RBzTGFqS" target="_blank" rel="noopener noreferrer">Extra info in Discord</a>
-          <a class="button button-secondary" href="#">PAY ONLINE</a>
+          <button class="button button-secondary add-to-cart-btn">Add To Cart</button>
         </article>
-        <article class="product-card">
+        <article class="product-card" data-product-id="wimpy-kid" data-product-name="Wimpy Kid Book" data-product-price="15" data-product-category="Books">
           <span class="category">Books</span>
           <h3>Wimpy kid book</h3>
           <p>Details: a collection of books featuring the adventures of Wimpy Kid, perfect for young readers who love humor and relatable stories.</p>
           <p class="price">From AED 15</p>
           <a class="button button-secondary" href="https://discord.gg/9RBzTGFqS" target="_blank" rel="noopener noreferrer">Extra info in Discord</a>
-          <a class="button button-secondary" href="#">PAY ONLINE</a>
+          <button class="button button-secondary add-to-cart-btn">Add To Cart</button>
         </article>
-        <article class="product-card">
+        <article class="product-card" data-product-id="hp-keyboard" data-product-name="HP Gaming Keyboard" data-product-price="35" data-product-category="Gaming">
           <span class="category">Gaming</span>
           <h3>Hp gaming keyboard</h3>
           <p>Details: A high performance keybaord with RGB lighting & mechanical switches. Model: GK100F NAME: HP GAMING KEYBOARD MECHANICAL</p>
           <p class="price">From AED 35
           </p>
           <a class="button button-secondary" href="https://discord.gg/9RBzTGFqS" target="_blank" rel="noopener noreferrer">Extra info in Discord</a>
-          <a class="button button-secondary" href="#">PAY ONLINE</a>
+          <button class="button button-secondary add-to-cart-btn">Add To Cart</button>
         </article>
       </div>
     </section>
@@ -84,5 +85,7 @@
     <p>ElitezShop • Furniture, Books, Gaming Accessories</p>
     <p>Made with a love for space, style, and community.</p>
   </footer>
+
+  <script src="cart.js"></script>
 </body>
 </html>
