@@ -1,6 +1,6 @@
 // Payment service (see the TEST-PAYMENTS repo). Update this after deploying
 // it — locally it defaults to the payment server's own dev port.
-const PAYMENT_SERVER_URL = "http://localhost:3000";
+const PAYMENT_SERVER_URL = "https://paypal-aed-checkout.onrender.com";
 
 // Sends the shopper to the payment service to pay for one or more cart
 // items. `items` is [{ id, quantity }]; prices are looked up server-side
