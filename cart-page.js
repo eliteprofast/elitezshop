@@ -10,8 +10,21 @@ class CartPage {
   }
 
   init() {
+    this.handleOrderComplete();
     this.renderCart();
     this.attachEventListeners();
+  }
+
+  // If we were just redirected back from the payment service after a
+  // successful payment (?orderComplete=1), clear the cart and confirm it,
+  // then strip the param so a refresh doesn't repeat the message.
+  handleOrderComplete() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('orderComplete') !== '1') return;
+
+    cartManager.clearCart();
+    cartManager.showNotification('Thank you! Your order has been placed.');
+    window.history.replaceState({}, '', window.location.pathname);
   }
 
   renderCart() {
@@ -107,7 +120,7 @@ class CartPage {
         const productId = e.target.dataset.productId;
         const cart = cartManager.getCart();
         const item = cart.find(i => i.id === productId);
-        alert(`Pay Online for ${item.name}\n\nAmount: AED ${(item.price * item.quantity).toFixed(2)}\n\n(Payment functionality coming soon)`);
+        goToPayment([{ id: item.id, quantity: item.quantity }]);
       }
 
       // Remove from Cart button
@@ -132,7 +145,9 @@ class CartPage {
 
     // Checkout button
     document.querySelector('.checkout-btn').addEventListener('click', () => {
-      alert('Checkout functionality coming soon!');
+      const cart = cartManager.getCart();
+      if (cart.length === 0) return;
+      goToPayment(cart.map(item => ({ id: item.id, quantity: item.quantity })));
     });
   }
 
@@ -144,7 +159,7 @@ class CartPage {
 
     const payBtn = document.getElementById('modal-pay-btn');
     payBtn.onclick = () => {
-      alert(`Pay Online for ${item.name}\n\nAmount: AED ${(item.price * item.quantity).toFixed(2)}\n\n(Payment functionality coming soon)`);
+      goToPayment([{ id: item.id, quantity: item.quantity }]);
     };
 
     this.modal.style.display = 'flex';

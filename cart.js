@@ -1,3 +1,19 @@
+// Payment service (see the TEST-PAYMENTS repo). Update this after deploying
+// it — locally it defaults to the payment server's own dev port.
+const PAYMENT_SERVER_URL = "http://localhost:3000";
+
+// Sends the shopper to the payment service to pay for one or more cart
+// items. `items` is [{ id, quantity }]; prices are looked up server-side
+// from the product catalog, never trusted from the browser. The current
+// page URL is passed through as the return address so the payment service
+// can send the shopper back here (and clear the cart) once paid.
+function goToPayment(items) {
+  const cart = items.map(({ id, quantity }) => ({ id, quantity }));
+  const cartParam = encodeURIComponent(JSON.stringify(cart));
+  const returnParam = encodeURIComponent(window.location.href.split('?')[0]);
+  window.location.href = `${PAYMENT_SERVER_URL}/?cart=${cartParam}&return=${returnParam}`;
+}
+
 // Cart management
 class CartManager {
   constructor() {
